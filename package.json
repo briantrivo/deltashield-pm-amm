@@ -1,0 +1,19 @@
+{
+  "name": "deltashield-pm-amm",
+  "version": "0.1.0",
+  "description": "DeltaShield — Perps-Hedged Prediction Market Protocol & pm-AMM Coherence Engine on Solana",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/deltashield.test.cjs",
+    "bootstrap:devnet": "node scripts/bootstrap_markets.cjs",
+    "smoke:feeds": "node -e \"require('./lib/perpsFeedAndHedge.cjs').fetchMultiVenuePerps('SOL').then(r => console.log(JSON.stringify(r, null, 2)))\""
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@pm-amm/sdk": "^0.2.0",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "bs58": "^6.0.0",
+    "buffer": "^6.0.3"
+  }
+}
