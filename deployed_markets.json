@@ -1,0 +1,142 @@
+{
+  "deployedAt": "2026-12-01T15:23:09.480Z",
+  "cluster": "devnet",
+  "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+  "usdcMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
+  "authority": "B7c8i46FAKSH2yaamDvDdr4k28GS8cKmvZeiQTxYpkVf",
+  "perpsSnapshot": {
+    "asset": "SOL",
+    "markPrice": 72.915,
+    "venueCount": 4,
+    "realizedAnnualVol": 0.6309
+  },
+  "groupMarket": {
+    "groupId": 18550556296039,
+    "groupPda": "CQv46cMDbhjs8jVFx5o8sHvJY9EBeYvTCKjWMfXp3EmS",
+    "legMarketIds": [
+      278310101428135,
+      86953219488613,
+      124339402017701
+    ],
+    "legNames": [
+      "SOL > $77",
+      "SOL $69-$77",
+      "SOL < $69"
+    ],
+    "swapSig": "3bqFPtXkQin2hZYmwLFWubvxLzKhfiZ1evtbcgnLWUFJU4mc2f1Up159oDC5bJo9Pna7fv2B5qQ99Egp9XNWMvP1",
+    "coherenceReport": {
+      "sumProbabilities": 1.1238,
+      "driftPct": 12.38,
+      "status": "ARBITRAGEABLE_DRIFT",
+      "legs": [
+        {
+          "pda": "65McZaUSzZkPsWweFJjKaqJqvfRyzbY8ognjVUwMnB5Q",
+          "name": "SOL > $77",
+          "price": 0.45724631265072996,
+          "lEff": 46096036.9650094,
+          "secondsLeft": 604794,
+          "expired": false,
+          "resolved": false
+        },
+        {
+          "pda": "Dx7LdqpqVQyw9e1uJSxNrQMcvCmC8Zr78iz619dhqKcL",
+          "name": "SOL $69-$77",
+          "price": 0.3333000000000059,
+          "lEff": 46096075.073615834,
+          "secondsLeft": 604794,
+          "expired": false,
+          "resolved": false
+        },
+        {
+          "pda": "CaZLcREos3NhYhd7xQtrxwNaHqEVvXY1gDgKcfmwBits",
+          "name": "SOL < $69",
+          "price": 0.3333000000000059,
+          "lEff": 46096075.073615834,
+          "secondsLeft": 604794,
+          "expired": false,
+          "resolved": false
+        }
+      ],
+      "recommendation": {
+        "action": "OVERPRICED_GROUP_BUY_NO",
+        "targetPda": "65McZaUSzZkPsWweFJjKaqJqvfRyzbY8ognjVUwMnB5Q",
+        "targetName": "SOL > $77",
+        "direction": "usdcToNo",
+        "amountInRaw": 5000000,
+        "expectedOutRaw": 8465269,
+        "minOutRaw": 8380616,
+        "feeRaw": 100000,
+        "impliedEntryPrice": 0.5906,
+        "fairNoProb": 0.5931,
+        "netEvAfter2PctFeePct": 0.42
+      }
+    }
+  },
+  "binaryMarket": {
+    "marketId": 89162559393711,
+    "marketPda": "CwUSaoAsqtL4zFYJa1YvGJn2jkCBSSuezxPkELkWu8oy",
+    "name": "SOL >= $77 by Dec 8",
+    "appUrl": "https://pm-amm-devnet.vercel.app/market/89162559393711",
+    "solscanUrl": "https://solscan.io/account/CwUSaoAsqtL4zFYJa1YvGJn2jkCBSSuezxPkELkWu8oy?cluster=devnet",
+    "swapSigSolscan": "https://solscan.io/tx/3bqFPtXkQin2hZYmwLFWubvxLzKhfiZ1evtbcgnLWUFJU4mc2f1Up159oDC5bJo9Pna7fv2B5qQ99Egp9XNWMvP1?cluster=devnet",
+    "hedgeAnalysis": {
+      "fairYesProb": 0.2522,
+      "edgeVsMarket": 0,
+      "binaryDeltaPerShare": 0.050113,
+      "netTokenDeltaUsd": 365.4,
+      "estLpDeltaUsd": 35.32,
+      "recommendedHedge": {
+        "side": "SHORT_PERP",
+        "notionalUsd": 400.72,
+        "assetUnits": 5.4957
+      },
+      "lpRisk": {
+        "zScore": -0.667583,
+        "poolValueUsdc": 19.503,
+        "expectedDailyLvrUsdc": 1.3931
+      },
+      "stressMatrix": [
+        {
+          "spotMovePct": -15,
+          "shockedSpot": 61.98,
+          "fairYesProb": 0.0057,
+          "unhedgedPnlUsd": -24.65,
+          "perpHedgePnlUsd": 60.11,
+          "netHedgedPnlUsd": 35.46
+        },
+        {
+          "spotMovePct": -5,
+          "shockedSpot": 69.27,
+          "fairYesProb": 0.1048,
+          "unhedgedPnlUsd": -14.74,
+          "perpHedgePnlUsd": 20.04,
+          "netHedgedPnlUsd": 5.3
+        },
+        {
+          "spotMovePct": 0,
+          "shockedSpot": 72.92,
+          "fairYesProb": 0.2522,
+          "unhedgedPnlUsd": 0,
+          "perpHedgePnlUsd": 0,
+          "netHedgedPnlUsd": 0
+        },
+        {
+          "spotMovePct": 5,
+          "shockedSpot": 76.56,
+          "fairYesProb": 0.4565,
+          "unhedgedPnlUsd": 20.43,
+          "perpHedgePnlUsd": -20.04,
+          "netHedgedPnlUsd": 0.4
+        },
+        {
+          "spotMovePct": 15,
+          "shockedSpot": 83.85,
+          "fairYesProb": 0.8243,
+          "unhedgedPnlUsd": 57.22,
+          "perpHedgePnlUsd": -60.11,
+          "netHedgedPnlUsd": -2.89
+        }
+      ]
+    }
+  }
+}
