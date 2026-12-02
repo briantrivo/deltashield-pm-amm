@@ -183,6 +183,9 @@ const els = {
   curveSvg: document.getElementById("curveSvg"),
   txLogList: document.getElementById("txLogList"),
   txCountStat: document.getElementById("txCountStat"),
+  scanAllBtn: document.getElementById("scanAllBtn"),
+  scanSummary: document.getElementById("scanSummary"),
+  scanBody: document.getElementById("scanBody"),
 };
 
 let latestState = { binAcc: null, binPda: null, legs: [], recommendation: null, perps: { markPrice: 73.0, venues: [] } };
@@ -340,6 +343,39 @@ els.exportBtn.addEventListener("click", async () => {
   const secret = localStorage.getItem(STORAGE_KEY) || "";
   await navigator.clipboard?.writeText(secret).catch(() => {});
   els.statusMsg.textContent = "Copied burner base58 key (DEVNET ONLY)!";
+});
+
+els.scanAllBtn.addEventListener("click", async () => {
+  els.scanSummary.textContent = "Scanning live GroupMarkets on Devnet...";
+  els.scanAllBtn.disabled = true;
+  try {
+    const now = Math.floor(Date.now() / 1000);
+    const allGroups = await client.program.account.groupMarket.all();
+    const liveGroups = allGroups.filter((g) => !g.account.resolved && g.account.endTs && g.account.endTs.toNumber() > now);
+    const rows = [];
+    for (const g of liveGroups.slice(0, 8)) {
+      const legPdas = (g.account.legs || []).filter((pk) => pk && !pk.equals(PublicKey.default));
+      if (legPdas.length < 2) continue;
+      const legAccs = await client.program.account.market.fetchMultiple(legPdas);
+      const valid = legAccs.filter(Boolean).map((acc) => ({ name: decodeName(acc.name), price: marketState(acc, now).price }));
+      if (valid.length < 2) continue;
+      const sumP = valid.reduce((a, b) => a + b.price, 0);
+      const drift = (sumP - 1) * 100;
+      const signal = Math.abs(drift) >= 2 ? (drift > 0 ? "ARBITRAGEABLE (BUY NO)" : "ARBITRAGEABLE (BUY YES)") : "COHERENT";
+      rows.push({ title: decodeName(g.account.name), pda: g.publicKey.toBase58(), legs: valid.length, sumP, drift, signal });
+    }
+    els.scanSummary.textContent = `Scanned ${allGroups.length} GroupMarkets · ${liveGroups.length} live unexpired · displaying ${rows.length} multi-leg groups.`;
+    els.scanBody.innerHTML = rows
+      .map(
+        (r) =>
+          `<tr><td><a target="_blank" href="https://solscan.io/account/${r.pda}?cluster=devnet">${r.title}</a></td><td>${r.legs}</td><td>${r.sumP.toFixed(4)}</td><td>${r.drift >= 0 ? "+" : ""}${r.drift.toFixed(2)}%</td><td style="color:${r.signal === "COHERENT" ? "var(--teal)" : "#fbbf24"}">${r.signal}</td></tr>`,
+      )
+      .join("");
+  } catch (e) {
+    els.scanSummary.textContent = `Scanner error: ${e.message}`;
+  } finally {
+    els.scanAllBtn.disabled = false;
+  }
 });
 
 renderTxLog();

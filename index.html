@@ -105,6 +105,18 @@
         <ul id="txLogList"></ul>
       </div>
     </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-top:0;">
+        <h2 style="margin:0;">5. Protocol-Wide Devnet Group Scanner (All Live pm-AMM Pools)</h2>
+        <button id="scanAllBtn" class="sec">Scan All Live Groups</button>
+      </div>
+      <div id="scanSummary" style="font-size:13px;color:var(--muted);margin-top:8px;">Click "Scan All Live Groups" to inspect every active multi-outcome GroupMarket on GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y for ΣP coherence drift.</div>
+      <table>
+        <thead><tr><th>Group Market</th><th>Legs</th><th>Σ P<sub>i</sub></th><th>Drift</th><th>Coherence Signal</th></tr></thead>
+        <tbody id="scanBody"></tbody>
+      </table>
+    </div>
   </div>
 
   <script type="module" src="/web/main.js"></script>
