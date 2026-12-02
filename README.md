@@ -2,6 +2,7 @@
 
 Built on Solana for the **Solana Foundation Perps & Prediction Markets Hackathon** (`$50,000` Main Track + `$1,000` *Best use of the pm-AMM by PREDICT*, Dec 1 – Dec 8, 2026).
 
+- **1080p Narrated Demo Video:** `https://youtu.be/8wJFrl_XKaM`
 - **Live Web Terminal:** `https://briantrivo.github.io/deltashield-pm-amm/`
 - **GitHub Repository:** `https://github.com/briantrivo/deltashield-pm-amm`
 - **Devnet Program (`pm-AMM`):** `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y` | `mUSDC` Mint: `3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ`
