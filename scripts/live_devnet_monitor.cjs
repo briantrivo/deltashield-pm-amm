@@ -28,7 +28,7 @@ async function main() {
   const now = Math.floor(Date.now() / 1000);
   const liveGroups = allGroups.filter((g) => {
     const endTs = g.account.endTs ? g.account.endTs.toNumber() : 0;
-    return !g.account.resolved && endTs > now && Array.isArray(g.account.legMarkets);
+    return !g.account.resolved && endTs > now && Array.isArray(g.account.legs);
   });
 
   console.log(`[PERPS] SOL mark=$${perpsSol.markPrice} (venues=${perpsSol.venueCount}, vol=${(perpsSol.realizedAnnualVol * 100).toFixed(1)}%)`);
@@ -36,7 +36,7 @@ async function main() {
 
   const analyzed = [];
   for (const g of liveGroups.slice(0, 5)) {
-    const legPdas = (g.account.legMarkets || []).filter((pk) => pk && !pk.equals(PublicKey.default));
+    const legPdas = (g.account.legs || []).filter((pk) => pk && !pk.equals(PublicKey.default));
     if (legPdas.length < 2) continue;
     const legAccounts = await fetchMarkets(client, legPdas);
     const legs = [];
