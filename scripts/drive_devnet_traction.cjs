@@ -143,8 +143,32 @@ async function main() {
     protocolFeesUsdc2Pct: Number((runLog.traders.reduce((a, t) => a + t.swaps.reduce((s, x) => s + x.usdcIn, 0), 0) * 0.02).toFixed(2)),
   };
 
+  let existingBatches = [];
+  if (fs.existsSync(TRACTION_FILE)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(TRACTION_FILE, "utf8"));
+      if (Array.isArray(prev.batches) && prev.batches.length > 0) {
+        existingBatches = prev.batches;
+      } else if (Array.isArray(prev.traders) && prev.traders.length > 0) {
+        existingBatches = [{ executedAt: prev.executedAt, solSpotUsd: prev.solSpotUsd, traders: prev.traders, summary: prev.summary }];
+      }
+    } catch (_) {}
+  }
+
+  const allBatches = [...existingBatches, { executedAt: runLog.executedAt, solSpotUsd: runLog.solSpotUsd, traders: runLog.traders, summary: runLog.summary }];
+  const allTraders = allBatches.flatMap((b) => b.traders || []);
+  runLog.cumulativeSummary = {
+    totalBatches: allBatches.length,
+    uniqueNewTraders: new Set(allTraders.map((t) => t.wallet)).size,
+    totalSwapsExecuted: allTraders.reduce((a, t) => a + (t.swaps || []).length, 0),
+    totalUsdcVolume: allTraders.reduce((a, t) => a + (t.swaps || []).reduce((s, x) => s + x.usdcIn, 0), 0),
+    protocolFeesUsdc2Pct: Number((allTraders.reduce((a, t) => a + (t.swaps || []).reduce((s, x) => s + x.usdcIn, 0), 0) * 0.02).toFixed(2)),
+  };
+  runLog.batches = allBatches;
+
   fs.writeFileSync(TRACTION_FILE, JSON.stringify(runLog, null, 2));
-  console.log("\n[DONE] Traction summary:", JSON.stringify(runLog.summary));
+  console.log("\n[DONE] Batch summary:", JSON.stringify(runLog.summary));
+  console.log("[DONE] Cumulative Devnet summary:", JSON.stringify(runLog.cumulativeSummary));
 }
 
 main().catch((err) => {
