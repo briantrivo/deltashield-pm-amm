@@ -8,6 +8,8 @@
     "build": "vite build",
     "serve": "node server/burner-gas-relay.cjs",
     "bootstrap:devnet": "node scripts/bootstrap_markets.cjs",
+    "traction:devnet": "node scripts/drive_devnet_traction.cjs",
+    "monitor:devnet": "node scripts/live_devnet_monitor.cjs",
     "smoke:feeds": "node -e \"require('./lib/perpsFeedAndHedge.cjs').fetchMultiVenuePerps('SOL').then(r => console.log(JSON.stringify(r, null, 2)))\""
   },
   "dependencies": {

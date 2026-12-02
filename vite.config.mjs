@@ -11,7 +11,7 @@ export default defineConfig({
     global: "globalThis",
   },
   build: {
-    outDir: "dist",
+    outDir: "docs",
     emptyOutDir: true,
     target: "es2020",
   },

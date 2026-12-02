@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeltaShield · Perps-Hedged pm-AMM Protocol on Solana</title>
+  <style>:root{--bg:#080d1a;--panel:#10182d;--border:#233258;--teal:#14f195;--purple:#9945ff;--cyan:#38bdf8;--text:#edf2ff;--muted:#8ea2cb}*{box-sizing:border-box;font-family:Segoe UI,system-ui,-apple-system,BlinkMacSystemFont,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}body{background:var(--bg);color:var(--text);margin:0;padding:20px}.container{gap:16px;max-width:1120px;margin:0 auto;display:grid}.top{border-bottom:1px solid var(--border);flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;display:flex}.badge{color:var(--teal);background:#14f1951f;border:1px solid #14f19566;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}.grid2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;display:grid}.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}h1{margin:0;font-size:22px}h2{color:var(--cyan);text-transform:uppercase;letter-spacing:.6px;margin:0 0 10px;font-size:15px}.mono{word-break:break-all;font-family:Consolas,monospace;font-size:12px}.row{flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;display:flex}button{background:var(--teal);color:#051614;cursor:pointer;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700}button.sec{color:var(--text);border:1px solid var(--border);background:#1d2a4b}button.purple{background:var(--purple);color:#fff}button:disabled{opacity:.4;cursor:not-allowed}input{color:var(--text);border:1px solid var(--border);background:#0a1020;border-radius:8px;width:92px;padding:7px 10px}table{border-collapse:collapse;width:100%;margin-top:8px;font-size:13px}th,td{text-align:left;border-bottom:1px solid #1a2645;padding:7px 6px}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}ul{margin:8px 0 0;padding-left:16px;font-size:13px}li{justify-content:space-between;gap:8px;margin-bottom:5px;display:flex}#statusMsg{color:var(--teal);min-height:20px;margin-top:6px;font-size:13px}</style>
+  <script type="module" crossorigin src="./assets/index-DdccyPx2.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="top">
+      <div>
+        <h1>DeltaShield · Perps-Hedged Prediction Market Terminal</h1>
+        <div style="font-size:13px;color:var(--muted)">Paradigm Gaussian pm-AMM (Solana Devnet) + 4-Venue Perps Delta-Hedger + Group Coherence Arb</div>
+      </div>
+      <span class="badge">LIVE DEVNET · ZERO POPUP BURNER</span>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>1. Devnet Burner Wallet (Auto-Faucet)</h2>
+        <div class="mono" id="walletAddr">Loading...</div>
+        <div class="row" style="font-size:14px;">
+          <span>SOL: <strong id="solBal">0.0000</strong></span> ·
+          <span>mUSDC: <strong id="usdcBal">0.00</strong></span>
+        </div>
+        <div class="row">
+          <button id="faucetBtn">Claim 1,000 mUSDC</button>
+          <button id="gasBtn" class="purple">Claim 0.01 Gas SOL</button>
+          <button id="refreshBtn" class="sec">Refresh</button>
+          <button id="exportBtn" class="sec">Copy Key</button>
+        </div>
+        <div id="statusMsg">Ready</div>
+      </div>
+
+      <div class="card">
+        <h2>2. 4-Venue Perps Oracle &amp; Binary Delta-Hedge</h2>
+        <div style="font-size:20px;font-weight:700;">SOL Mark: <span id="perpsPrice" style="color:var(--teal)">Loading...</span></div>
+        <div id="perpsVenues" style="font-size:12px;color:var(--muted);margin-top:4px;">Binance · Bybit · OKX · Coinbase</div>
+        <div class="row" style="margin-top:12px;">
+          <span>Market <code>SOL &gt;= $77 by Dec 8</code> YES: <strong id="binProb">-</strong></span>
+        </div>
+        <div class="row">
+          <label style="font-size:12px;color:var(--muted)">YES Shares:</label>
+          <input id="sharesInput" type="number" value="100" min="1" max="10000" />
+          <label style="font-size:12px;color:var(--muted)">Swap mUSDC:</label>
+          <input id="swapAmountInput" type="number" value="5" min="1" max="200" />
+          <button id="swapYesBtn">Buy YES</button>
+          <button id="swapNoBtn" class="sec">Buy NO</button>
+        </div>
+        <div id="hedgeOut" style="font-size:13px;margin-top:10px;color:#cbd5e1;">Calculating hedge...</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>3. Multi-Outcome Group Coherence Engine</h2>
+        <div style="font-size:14px;">Sum of Leg Probabilities (&Sigma; P<sub>i</sub>): <strong id="sumProb" style="color:var(--teal)">Loading...</strong></div>
+        <div id="arbCard" style="font-size:13px;color:var(--muted);margin:6px 0;">Scanning group...</div>
+        <button id="arbBtn" class="purple" disabled>Execute Coherence Arb Swap (5 mUSDC)</button>
+        <table>
+          <thead><tr><th>Outcome Leg</th><th>Implied YES</th><th>Solscan</th></tr></thead>
+          <tbody id="legsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>4. Gaussian pm-AMM Curve V(P) &amp; Live Tx Proof</h2>
+        <svg id="curveSvg" viewBox="0 0 480 150" style="width:100%;height:150px;background:#0a1020;border-radius:10px;border:1px solid #1d2b4f;"></svg>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;">Session Verified Swaps: <strong id="txCountStat">0</strong></div>
+        <ul id="txLogList"></ul>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

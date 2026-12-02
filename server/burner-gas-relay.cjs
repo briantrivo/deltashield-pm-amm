@@ -10,7 +10,7 @@ const { Connection, Keypair, PublicKey, SystemProgram, Transaction, sendAndConfi
 
 const PORT = Number(process.env.PORT || 4173);
 const RPC = process.env.RPC_URL || "https://api.devnet.solana.com";
-const DIST_DIR = path.join(__dirname, "..", "dist");
+const DIST_DIR = path.join(__dirname, "..", "docs");
 const WALLET_FILE = path.join(__dirname, "..", "devnet-wallet.json");
 const DRIP_LAMPORTS = Math.round(0.01 * LAMPORTS_PER_SOL);
 
