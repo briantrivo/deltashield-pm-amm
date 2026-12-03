@@ -2,6 +2,7 @@
 
 Built on Solana for the **Solana Foundation Perps & Prediction Markets Hackathon** (`$50,000` Main Track + `$1,000` *Best use of the pm-AMM by PREDICT*, Dec 1 – Dec 8, 2026).
 
+- **Solana Hackathon Submission (`Submitted`):** [`https://hackathons.solana.com/hackathons/perps-and-prediction-markets/projects/b0efabcf-808b-4f25-a5a3-4ee3705733cf`](https://hackathons.solana.com/hackathons/perps-and-prediction-markets/projects/b0efabcf-808b-4f25-a5a3-4ee3705733cf)
 - **1080p Narrated Demo Video:** `https://youtu.be/8wJFrl_XKaM`
 - **Live Web Terminal:** `https://briantrivo.github.io/deltashield-pm-amm/`
 - **GitHub Repository:** `https://github.com/briantrivo/deltashield-pm-amm`
@@ -21,7 +22,7 @@ Built on Solana for the **Solana Foundation Perps & Prediction Markets Hackathon
 - **Authority Wallet:** `B7c8i46FAKSH2yaamDvDdr4k28GS8cKmvZeiQTxYpkVf`
 - **Multi-Outcome Group (`18550556296039`):** [`CQv46cMDbhjs8jVFx5o8sHvJY9EBeYvTCKjWMfXp3EmS`](https://solscan.io/account/CQv46cMDbhjs8jVFx5o8sHvJY9EBeYvTCKjWMfXp3EmS?cluster=devnet) (`SOL > $77`, `SOL $69-$77`, `SOL < $69`)
 - **Binary Market (`89162559393711`, `SOL >= $77 by Dec 8`):** [`CwUSaoAsqtL4zFYJa1YvGJn2jkCBSSuezxPkELkWu8oy`](https://solscan.io/account/CwUSaoAsqtL4zFYJa1YvGJn2jkCBSSuezxPkELkWu8oy?cluster=devnet)
-- **Live Multi-Burner Traction Proof ([`traction_log.json`](traction_log.json)):** `1` Authority wallet (`B7c8i46F...`) + **`6` independent Devnet burner traders** across 2 verified batches (`CSFc1dgb...`, `97Q3rzFT...`, `BFuqTHvY...`, `E9KXWE1c...`, `F1KjWj6w...`, `Er16HVzw...`), totaling **`9` real on-chain swaps (`6` mUSDC authority + `132` mUSDC multi-burner = `138` mUSDC cumulative volume, `2.76` mUSDC 2% protocol fees)** across both Group and Binary pools:
+- **Live Multi-Burner Traction Proof ([`traction_log.json`](traction_log.json)):** `1` Authority wallet (`B7c8i46F...`) + **`9` independent Devnet burner traders** across 3 verified batches (`CSFc1dgb...`, `97Q3rzFT...`, `BFuqTHvY...`, `E9KXWE1c...`, `F1KjWj6w...`, `Er16HVzw...`, `FPKLqhFN...`, `BDGbA2AQ...`, `2husz9BG...`), totaling **`13` real on-chain swaps (`6` mUSDC authority + `198` mUSDC multi-burner = `204` mUSDC cumulative volume, `4.08` mUSDC 2% protocol fees)** across both Group and Binary pools:
   - [`3bqFPtXk...`](https://solscan.io/tx/3bqFPtXkQin2hZYmwLFWubvxLzKhfiZ1evtbcgnLWUFJU4mc2f1Up159oDC5bJo9Pna7fv2B5qQ99Egp9XNWMvP1?cluster=devnet) (Authority `usdcToYes` `6 mUSDC`)
   - [`36Qdm2cu...`](https://solscan.io/tx/36Qdm2cuPtV884L5Q6m4qP177DYd9YozNMU76T6N3nMJjJEZdqjYHxGa5KUApdyuosFsNQnUktKNvME8TiHNWa6o?cluster=devnet) & [`67KScjLF...`](https://solscan.io/tx/67KScjLFqQ6vEPHKRhB8icxGudyfNWKmcgkoZueJkmpU77QJKSQA4gY7rbLQUmWGT8GoMAP9FbF5PvyBZJhHtj9Y?cluster=devnet) (Coherence Arb `18` + `18 mUSDC`)
   - [`62ZqP8LQ...`](https://solscan.io/tx/62ZqP8LQyF5XxgSHPvXNwFzCZDeVQpV3c8ACNAgSYEPkt86dX46hYCsZesnZMPhA1PgVuAbYSpnUMYFmgCKdMmTG?cluster=devnet) & [`2opm5ufX...`](https://solscan.io/tx/2opm5ufXmfvDQpZijDvcnAdMcytj4TL68DpDgKB6T9pqTVQJgN9KDop29d4jPoszuRietF7hsMtMy37YiKJddS5T?cluster=devnet) (Perps Hedge `24` + `24 mUSDC`)

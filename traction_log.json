@@ -1,62 +1,62 @@
 {
-  "executedAt": "2026-12-02T03:16:40.466Z",
+  "executedAt": "2026-12-03T00:59:01.846Z",
   "cluster": "devnet",
   "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
-  "solSpotUsd": 72.277,
+  "solSpotUsd": 70.8767,
   "traders": [
     {
       "role": "Coherence-Arb-Trader",
-      "wallet": "E9KXWE1cSCin9M2sj2eWLtUCSMeM7Xa2hEb9nMsKyWZR",
-      "gasDripSig": "4gqvLUC5qhfi7hMqvrnXfpesjo6SRYQnE3pbTygjhmE9c89sWyfRVEoxJpNpcWNggppebuhCKkEmyjEQo2jpkrXi",
-      "faucetSig": "47mkARyvUFfyTemDd7YfCNPh1ynH8ePm76wB6vwL8ytFp4ir7PojHQFdEQb2ppFU6MB7KHDgwXN6hgCHHXyNBkjM",
+      "wallet": "FPKLqhFNEWZAXmRKBMD58N8X2mTJHiSs6GNiz7QfZtMF",
+      "gasDripSig": "3KdBrpUSCTwVtNiNQdKPzhD7uZc9cSCfVuzCNPTT4S1mpbmZbuYu2EwFGcv4ycrMH4mHbFpLPXtGeXjpSPGC7e94",
+      "faucetSig": "5RjyZrUREG5YrEoQZiPFTJTGzS2zKHxL9BhyXtBmZjawwEPUjiKKXx9Wxx936qxqm4E1bVbEPYb7iTkRmDL5seJB",
       "swaps": [
         {
           "market": "SOL $69-$77",
           "pda": "Dx7LdqpqVQyw9e1uJSxNrQMcvCmC8Zr78iz619dhqKcL",
           "direction": "usdcToNo",
           "usdcIn": 18,
-          "signature": "67KScjLFqQ6vEPHKRhB8icxGudyfNWKmcgkoZueJkmpU77QJKSQA4gY7rbLQUmWGT8GoMAP9FbF5PvyBZJhHtj9Y",
-          "solscan": "https://solscan.io/tx/67KScjLFqQ6vEPHKRhB8icxGudyfNWKmcgkoZueJkmpU77QJKSQA4gY7rbLQUmWGT8GoMAP9FbF5PvyBZJhHtj9Y?cluster=devnet"
+          "signature": "4stEBYfoXUPoHjV85EjDHuM98ZbXBMsiSByCyybwapmymNLoCKXYdHwYukLpmHFWc8oM7EGypUsszB22P4ZuLG5A",
+          "solscan": "https://solscan.io/tx/4stEBYfoXUPoHjV85EjDHuM98ZbXBMsiSByCyybwapmymNLoCKXYdHwYukLpmHFWc8oM7EGypUsszB22P4ZuLG5A?cluster=devnet"
         }
       ]
     },
     {
       "role": "Perps-Delta-Hedger",
-      "wallet": "F1KjWj6wArDjXSodGnRRBtwT6YEgkHf2xLw1AjiA5SUk",
-      "gasDripSig": "DQe2BHHs56EQ8JtnWXn7YrxtUhKsw5mycE2Ym3tn9JqCoTLiLQ3wAFfu23ppMVnJrmZiid1sLtaJWEepT8eETMR",
-      "faucetSig": "4rB4TQZgJRWbgiNqCvGGP9TBhvYNARpTpkPRm8LX8oQgFRBbwa26TLh83nm22rGGdCAvKA5yytsXSU2pkzq6PqHh",
+      "wallet": "BDGbA2AQps19eLSAtDLUhokM9QxxfFjPY99emsqJTq4U",
+      "gasDripSig": "dKXYe3tWsxUk4bSEY5ZWDPnEKDVAL4yAXkvrepa2b8BRcP7EvS5keSWdCbyx4cQoY6FpvmYukgXaLW8rgGg24Zj",
+      "faucetSig": "3vRGH3V4JUr8StFWz2UhgeUhoGBc8kw63AWjpHs9jQuAwBYBtKTL2xb6PzrrrZn1YFVXxCvqqE6wviwxJie3HcCQ",
       "swaps": [
         {
           "market": "SOL >= $77 by Dec 8",
           "pda": "CwUSaoAsqtL4zFYJa1YvGJn2jkCBSSuezxPkELkWu8oy",
-          "direction": "usdcToNo",
+          "direction": "usdcToYes",
           "usdcIn": 24,
-          "signature": "2opm5ufXmfvDQpZijDvcnAdMcytj4TL68DpDgKB6T9pqTVQJgN9KDop29d4jPoszuRietF7hsMtMy37YiKJddS5T",
-          "solscan": "https://solscan.io/tx/2opm5ufXmfvDQpZijDvcnAdMcytj4TL68DpDgKB6T9pqTVQJgN9KDop29d4jPoszuRietF7hsMtMy37YiKJddS5T?cluster=devnet"
+          "signature": "5KsNo9Xgm6heoSpeXZACoiZvjJY2tyyG5WGCgLp5BGgKMSsqF1S1WJipNozmgSTZWM9zammFEpQS1WqWWpdiC6wE",
+          "solscan": "https://solscan.io/tx/5KsNo9Xgm6heoSpeXZACoiZvjJY2tyyG5WGCgLp5BGgKMSsqF1S1WJipNozmgSTZWM9zammFEpQS1WqWWpdiC6wE?cluster=devnet"
         }
       ]
     },
     {
       "role": "Range-Liquidity-Taker",
-      "wallet": "Er16HVzwv8ZJXPuAWCz3CDTTdBRGAQnmaatG4JTnrQtZ",
-      "gasDripSig": "58T5W2CXKU21QqRFrgmDFWSndTrpZ5AT1oDrGHENnwFz2KwooZUEtLoS5ore5yQE3L8M6A1HQbrG5FXYUMPZazMS",
-      "faucetSig": "3wWcEa3hs2uN7HKdv3R66HPMR2qahhJekfKyTJeK4GYk39QN6myAYY9WntTqM9ZhrG3aAavWdwEMuaoJL2dH94h9",
+      "wallet": "2husz9BGJ542N5Drb6CZQR5tLhMygRdscZeenAuPXtvb",
+      "gasDripSig": "66sidK8429VFQVZuaj6ck1ibj4tHqCXYk8sdoKWEP48WqJDa8sXTUBKNhC4Yy58mBqajNj7SRKavjMwwNazSFMU2",
+      "faucetSig": "2GGMagSs1hakHkTbYb6Uooqx1Tc7CCVjnbiF2ZjSi2HKLCHZtE6e9ttmwCWRTpDzcKghWCmw9phiZbPkV8Sfi4w",
       "swaps": [
         {
           "market": "SOL $69-$77",
           "pda": "Dx7LdqpqVQyw9e1uJSxNrQMcvCmC8Zr78iz619dhqKcL",
           "direction": "usdcToYes",
           "usdcIn": 12,
-          "signature": "59fxRabPh1UTs8GUAhCZpSLDZtaDQd8ryEi5GHFt9Xudfd324oSU7UbbD3WdRt912EUSk6UTtbR6Mdpo1QBd241u",
-          "solscan": "https://solscan.io/tx/59fxRabPh1UTs8GUAhCZpSLDZtaDQd8ryEi5GHFt9Xudfd324oSU7UbbD3WdRt912EUSk6UTtbR6Mdpo1QBd241u?cluster=devnet"
+          "signature": "4PeTffD8cwfhmp4G3vc3PP7G8E2H2v4GGPnR3QT2ZBvxTup2CtwnazG7ZuiSxfcrBG4aDb7hrqGu1AeePoYn83P3",
+          "solscan": "https://solscan.io/tx/4PeTffD8cwfhmp4G3vc3PP7G8E2H2v4GGPnR3QT2ZBvxTup2CtwnazG7ZuiSxfcrBG4aDb7hrqGu1AeePoYn83P3?cluster=devnet"
         },
         {
           "market": "SOL < $69",
           "pda": "CaZLcREos3NhYhd7xQtrxwNaHqEVvXY1gDgKcfmwBits",
           "direction": "usdcToNo",
           "usdcIn": 12,
-          "signature": "2weQdE1N6Wo7ZQGfM1mCpmWJjPnxSJcnXcKoqNrMEqT3wXojjeSfTxTSNGRXQutYcT4PFrwuUkhhex3Pu7CajsTa",
-          "solscan": "https://solscan.io/tx/2weQdE1N6Wo7ZQGfM1mCpmWJjPnxSJcnXcKoqNrMEqT3wXojjeSfTxTSNGRXQutYcT4PFrwuUkhhex3Pu7CajsTa?cluster=devnet"
+          "signature": "DRtdPCtZYiSXKeNDTvinHvdCRjsLGq81vjySMj1stBVkCT7dGc5wt19DX4DvnSwBYhz3hqM5cHsHjLuxwt8EoAj",
+          "solscan": "https://solscan.io/tx/DRtdPCtZYiSXKeNDTvinHvdCRjsLGq81vjySMj1stBVkCT7dGc5wt19DX4DvnSwBYhz3hqM5cHsHjLuxwt8EoAj?cluster=devnet"
         }
       ]
     }
@@ -68,11 +68,11 @@
     "protocolFeesUsdc2Pct": 1.32
   },
   "cumulativeSummary": {
-    "totalBatches": 2,
-    "uniqueNewTraders": 6,
-    "totalSwapsExecuted": 8,
-    "totalUsdcVolume": 132,
-    "protocolFeesUsdc2Pct": 2.64
+    "totalBatches": 3,
+    "uniqueNewTraders": 9,
+    "totalSwapsExecuted": 12,
+    "totalUsdcVolume": 198,
+    "protocolFeesUsdc2Pct": 3.96
   },
   "batches": [
     {
@@ -200,6 +200,74 @@
               "usdcIn": 12,
               "signature": "2weQdE1N6Wo7ZQGfM1mCpmWJjPnxSJcnXcKoqNrMEqT3wXojjeSfTxTSNGRXQutYcT4PFrwuUkhhex3Pu7CajsTa",
               "solscan": "https://solscan.io/tx/2weQdE1N6Wo7ZQGfM1mCpmWJjPnxSJcnXcKoqNrMEqT3wXojjeSfTxTSNGRXQutYcT4PFrwuUkhhex3Pu7CajsTa?cluster=devnet"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "uniqueNewTraders": 3,
+        "totalSwapsExecuted": 4,
+        "totalUsdcVolume": 66,
+        "protocolFeesUsdc2Pct": 1.32
+      }
+    },
+    {
+      "executedAt": "2026-12-03T00:59:01.846Z",
+      "solSpotUsd": 70.8767,
+      "traders": [
+        {
+          "role": "Coherence-Arb-Trader",
+          "wallet": "FPKLqhFNEWZAXmRKBMD58N8X2mTJHiSs6GNiz7QfZtMF",
+          "gasDripSig": "3KdBrpUSCTwVtNiNQdKPzhD7uZc9cSCfVuzCNPTT4S1mpbmZbuYu2EwFGcv4ycrMH4mHbFpLPXtGeXjpSPGC7e94",
+          "faucetSig": "5RjyZrUREG5YrEoQZiPFTJTGzS2zKHxL9BhyXtBmZjawwEPUjiKKXx9Wxx936qxqm4E1bVbEPYb7iTkRmDL5seJB",
+          "swaps": [
+            {
+              "market": "SOL $69-$77",
+              "pda": "Dx7LdqpqVQyw9e1uJSxNrQMcvCmC8Zr78iz619dhqKcL",
+              "direction": "usdcToNo",
+              "usdcIn": 18,
+              "signature": "4stEBYfoXUPoHjV85EjDHuM98ZbXBMsiSByCyybwapmymNLoCKXYdHwYukLpmHFWc8oM7EGypUsszB22P4ZuLG5A",
+              "solscan": "https://solscan.io/tx/4stEBYfoXUPoHjV85EjDHuM98ZbXBMsiSByCyybwapmymNLoCKXYdHwYukLpmHFWc8oM7EGypUsszB22P4ZuLG5A?cluster=devnet"
+            }
+          ]
+        },
+        {
+          "role": "Perps-Delta-Hedger",
+          "wallet": "BDGbA2AQps19eLSAtDLUhokM9QxxfFjPY99emsqJTq4U",
+          "gasDripSig": "dKXYe3tWsxUk4bSEY5ZWDPnEKDVAL4yAXkvrepa2b8BRcP7EvS5keSWdCbyx4cQoY6FpvmYukgXaLW8rgGg24Zj",
+          "faucetSig": "3vRGH3V4JUr8StFWz2UhgeUhoGBc8kw63AWjpHs9jQuAwBYBtKTL2xb6PzrrrZn1YFVXxCvqqE6wviwxJie3HcCQ",
+          "swaps": [
+            {
+              "market": "SOL >= $77 by Dec 8",
+              "pda": "CwUSaoAsqtL4zFYJa1YvGJn2jkCBSSuezxPkELkWu8oy",
+              "direction": "usdcToYes",
+              "usdcIn": 24,
+              "signature": "5KsNo9Xgm6heoSpeXZACoiZvjJY2tyyG5WGCgLp5BGgKMSsqF1S1WJipNozmgSTZWM9zammFEpQS1WqWWpdiC6wE",
+              "solscan": "https://solscan.io/tx/5KsNo9Xgm6heoSpeXZACoiZvjJY2tyyG5WGCgLp5BGgKMSsqF1S1WJipNozmgSTZWM9zammFEpQS1WqWWpdiC6wE?cluster=devnet"
+            }
+          ]
+        },
+        {
+          "role": "Range-Liquidity-Taker",
+          "wallet": "2husz9BGJ542N5Drb6CZQR5tLhMygRdscZeenAuPXtvb",
+          "gasDripSig": "66sidK8429VFQVZuaj6ck1ibj4tHqCXYk8sdoKWEP48WqJDa8sXTUBKNhC4Yy58mBqajNj7SRKavjMwwNazSFMU2",
+          "faucetSig": "2GGMagSs1hakHkTbYb6Uooqx1Tc7CCVjnbiF2ZjSi2HKLCHZtE6e9ttmwCWRTpDzcKghWCmw9phiZbPkV8Sfi4w",
+          "swaps": [
+            {
+              "market": "SOL $69-$77",
+              "pda": "Dx7LdqpqVQyw9e1uJSxNrQMcvCmC8Zr78iz619dhqKcL",
+              "direction": "usdcToYes",
+              "usdcIn": 12,
+              "signature": "4PeTffD8cwfhmp4G3vc3PP7G8E2H2v4GGPnR3QT2ZBvxTup2CtwnazG7ZuiSxfcrBG4aDb7hrqGu1AeePoYn83P3",
+              "solscan": "https://solscan.io/tx/4PeTffD8cwfhmp4G3vc3PP7G8E2H2v4GGPnR3QT2ZBvxTup2CtwnazG7ZuiSxfcrBG4aDb7hrqGu1AeePoYn83P3?cluster=devnet"
+            },
+            {
+              "market": "SOL < $69",
+              "pda": "CaZLcREos3NhYhd7xQtrxwNaHqEVvXY1gDgKcfmwBits",
+              "direction": "usdcToNo",
+              "usdcIn": 12,
+              "signature": "DRtdPCtZYiSXKeNDTvinHvdCRjsLGq81vjySMj1stBVkCT7dGc5wt19DX4DvnSwBYhz3hqM5cHsHjLuxwt8EoAj",
+              "solscan": "https://solscan.io/tx/DRtdPCtZYiSXKeNDTvinHvdCRjsLGq81vjySMj1stBVkCT7dGc5wt19DX4DvnSwBYhz3hqM5cHsHjLuxwt8EoAj?cluster=devnet"
             }
           ]
         }
