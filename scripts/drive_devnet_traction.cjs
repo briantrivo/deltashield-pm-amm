@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const { Connection, Keypair, PublicKey, SystemProgram, Transaction, sendAndConfirmTransaction, LAMPORTS_PER_SOL } = require("@solana/web3.js");
 const { AnchorProvider, Wallet } = require("@anchor-lang/core");
-const { getAssociatedTokenAddressSync } = require("@solana/spl-token");
+const { getAssociatedTokenAddressSync, getOrCreateAssociatedTokenAccount, transferChecked } = require("@solana/spl-token");
 const { PmAmmClient, deriveMarketPda } = require("@pm-amm/sdk");
 const { marketState, quoteSwap, minOutput, fetchMarkets } = require("../lib/pmAmmHelpers.cjs");
 const { fetchMultiVenuePerps, computePerpsDeltaHedge } = require("../lib/perpsFeedAndHedge.cjs");
@@ -37,18 +37,27 @@ async function dripGas(conn, treasury, destPubkey, solAmount = 0.015) {
   return sendAndConfirmTransaction(conn, tx, [treasury], { commitment: "confirmed" });
 }
 
-async function claimUsdcFaucet(conn, destPubkey) {
-  const res = await fetch(`${APP}/api/faucet`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ wallet: destPubkey.toBase58() }),
-  });
-  const body = await res.json();
-  if (!res.ok) throw new Error(`Faucet HTTP ${res.status}: ${JSON.stringify(body)}`);
-  await conn.confirmTransaction(body.signature, "confirmed");
-  const ata = getAssociatedTokenAddressSync(USDC_MINT, destPubkey);
-  const bal = Number((await conn.getTokenAccountBalance(ata)).value.uiAmount || 0);
-  return { signature: body.signature, mUsdc: bal };
+async function claimUsdcFaucet(conn, treasury, destPubkey) {
+  try {
+    const res = await fetch(`${APP}/api/faucet`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ wallet: destPubkey.toBase58() }),
+    });
+    const body = await res.json();
+    if (!res.ok) throw new Error(`Faucet HTTP ${res.status}: ${JSON.stringify(body)}`);
+    await conn.confirmTransaction(body.signature, "confirmed");
+    const ata = getAssociatedTokenAddressSync(USDC_MINT, destPubkey);
+    const bal = Number((await conn.getTokenAccountBalance(ata)).value.uiAmount || 0);
+    return { signature: body.signature, mUsdc: bal, source: "faucet" };
+  } catch (err) {
+    console.log(`  [Faucet fallback -> Treasury mUSDC transfer] (${err.message})`);
+    const srcAta = getAssociatedTokenAddressSync(USDC_MINT, treasury.publicKey);
+    const dstAta = await getOrCreateAssociatedTokenAccount(conn, treasury, USDC_MINT, destPubkey);
+    const sig = await transferChecked(conn, treasury, srcAta, USDC_MINT, dstAta.address, treasury, 30_000_000, 6);
+    const bal = Number((await conn.getTokenAccountBalance(dstAta.address)).value.uiAmount || 0);
+    return { signature: sig, mUsdc: bal, source: "treasury-spl" };
+  }
 }
 
 async function main() {
@@ -76,7 +85,7 @@ async function main() {
     const burner = Keypair.generate();
     console.log(`\n[TRADER ${i + 1}/3: ${role}] wallet=${burner.publicKey.toBase58()}`);
     const gasSig = await dripGas(conn, treasury, burner.publicKey, 0.015);
-    const faucet = await claimUsdcFaucet(conn, burner.publicKey);
+    const faucet = await claimUsdcFaucet(conn, treasury, burner.publicKey);
     console.log(`  Funded 0.015 SOL (${gasSig.slice(0, 14)}...) + ${faucet.mUsdc} mUSDC (${faucet.signature.slice(0, 14)}...)`);
 
     const client = PmAmmClient.fromProvider(new AnchorProvider(conn, new Wallet(burner), { commitment: "confirmed" }), PROGRAM_ID, USDC_MINT);
